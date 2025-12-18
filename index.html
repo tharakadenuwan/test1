@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Simple Page</title>
+    <style>
+        :root { --gap: 1rem; --bg: #f7f9fc; --accent: #0366d6; }
+        body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial; margin: 2rem; background: var(--bg); color: #111; }
+        .card { max-width: 640px; margin: 0 auto; padding: 1.25rem; background: #fff; border-radius: 8px; box-shadow: 0 6px 18px rgba(11,22,36,0.06); }
+        button { background: var(--accent); color: #fff; border: none; padding: .5rem 1rem; border-radius: 6px; cursor: pointer; }
+        button:active { transform: translateY(1px); }
+        .count { font-weight: 700; margin-left: .5rem; }
+    </style>
+</head>
+<body>
+    <main class="card">
+        <h1>Simple Counter</h1>
+        <p>Click the button to increment the counter.</p>
+        <button id="btn">Click me</button>
+        <span class="count" id="count">0</span>
+    </main>
+
+    <script>
+        const btn = document.getElementById('btn');
+        const countEl = document.getElementById('count');
+        let count = 0;
+        btn.addEventListener('click', () => {
+            count += 1;
+            countEl.textContent = count;
+        });
+    </script>
+</body>
+</html>
